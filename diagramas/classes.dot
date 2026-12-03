@@ -1,0 +1,21 @@
+digraph Classes {
+  graph [bgcolor=white, ranksep=0.60, nodesep=0.30, pad=0.06];
+  node [shape=record, fontname="Liberation Sans", fontsize=10, color="#4B5459", margin="0.12,0.09"];
+  edge [fontname="Liberation Sans", fontsize=9, color="#4B5459", arrowsize=0.75];
+  regra [label="{«interface»\nRegraCobranca|+ calcular(equip., horas): int\l}"];
+  hora [label="{CobrancaHoraria|+ calcular(equip., horas): int\l}"];
+  turno [label="{CobrancaPorTurno|+ calcular(equip., horas): int\l}"];
+  equipamento [label="{Equipamento|+ nome: str\l+ preco_hora: int\l+ preco_turno: int\l}"];
+  montador [label="{MontadorProposta|- _horas: int\l- _linhas: dict\l|+ incluir_transporte(): None\l+ incluir_operador(): None\l+ gerar(): Proposta\l}"];
+  proposta [label="{Proposta|+ linhas: tuple\l|+ total: int «propriedade»\l}"];
+  linha [label="{LinhaPreco|+ descricao: str\l+ centavos: int\l}"];
+  {rank=same; hora; turno;}
+  {rank=same; equipamento; regra;}
+  regra -> hora [style=dashed, dir=back, arrowtail=empty];
+  regra -> turno [style=dashed, dir=back, arrowtail=empty];
+  montador -> regra [style=dashed, arrowhead=vee, label="recebe"];
+  montador -> equipamento [style=dashed, arrowhead=vee, label="recebe"];
+  montador -> proposta [style=dashed, arrowhead=vee, label="«cria»"];
+  proposta -> linha [arrowhead=vee, headlabel="1..*"];
+  montador -> linha [arrowhead=vee, headlabel="1..*", label="mantém"];
+}

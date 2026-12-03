@@ -1,0 +1,35 @@
+digraph Atividades {
+  graph [bgcolor=white, ranksep=0.28, nodesep=0.33, pad=0.05];
+  node [shape=box, style=rounded, fontname="Liberation Sans", fontsize=11, color="#4B5459", margin="0.15,0.08"];
+  edge [fontname="Liberation Sans", fontsize=9, color="#4B5459", arrowsize=0.68];
+  inicio [shape=circle, width=0.13, label="", style=filled, fillcolor="#202529"];
+  fim [shape=doublecircle, width=0.15, label="", style=filled, fillcolor="#202529"];
+  fim_erro [shape=doublecircle, width=0.15, label="", style=filled, fillcolor="#202529"];
+  ler [label="Ler equipamento, regime,\nduração e serviços"];
+  validar [shape=diamond, style="", label="Entrada válida?"];
+  erro [label="Exibir erro de entrada"];
+  base [label="Aplicar a regra escolhida\ne registrar a linha de locação"];
+  trans [shape=diamond, style="", label="Transporte?"];
+  inclui_t [label="Incluir transporte"];
+  junta_t [shape=diamond, style="", width=0.19, height=0.19, fixedsize=true, label=""];
+  oper [shape=diamond, style="", label="Operador?"];
+  inclui_o [label="Incluir operador"];
+  junta_o [shape=diamond, style="", width=0.19, height=0.19, fixedsize=true, label=""];
+  gera [label="Gerar proposta, somar e\nexibir linhas e total"];
+  inicio -> ler -> validar;
+  validar -> base [label="[sim]"];
+  validar -> erro [label="[não]"];
+  erro -> fim_erro;
+  base -> trans;
+  trans -> inclui_t [label="[sim]"];
+  trans -> junta_t [label="[não]"];
+  inclui_t -> junta_t;
+  junta_t -> oper;
+  oper -> inclui_o [label="[sim]"];
+  oper -> junta_o [label="[não]"];
+  inclui_o -> junta_o;
+  junta_o -> gera -> fim;
+  {rank=same; base; erro;}
+  {rank=same; trans; inclui_t;}
+  {rank=same; oper; inclui_o;}
+}
